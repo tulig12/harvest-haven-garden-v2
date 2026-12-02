@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harvest Haven — Kebun Nenek Sari</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #20301c; }
+  body { display: flex; align-items: center; justify-content: center; min-height: 100vh; }
+  #wrap { width: 1280px; max-width: 100vw; }
+  canvas { display: block; width: 1280px; max-width: 100vw; height: auto; cursor: none; background: #bfe8a8; }
+  #help { color: #cfe8b8; font: 12px system-ui, sans-serif; text-align: center; padding: 6px 0; }
+  #help b { color: #ffd76a; }
+</style>
+</head>
+<body>
+<div id="wrap">
+  <canvas id="game" width="1280" height="480"></canvas>
+  <div id="help"><b>1–4</b> alat &nbsp;•&nbsp; klik bedengan untuk menanam / menyiram / memanen &nbsp;•&nbsp; <b>Spasi</b> tidur ke hari berikut &nbsp;•&nbsp; <b>S</b> jual semua panen &nbsp;•&nbsp; <b>C</b> tabur kompos &nbsp;•&nbsp; <b>M</b> bisu &nbsp;•&nbsp; <b>R</b> main lagi</div>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
