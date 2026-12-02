@@ -17,22 +17,25 @@ function fillBed(state, i, cropId, growth, moisture = 1, composted = false) {
 export function applyShot(state, shot, seed) {
   if (shot === 'cover') {
     // Pagi musim semi, bedengan campuran di semua tahap + kaleng di tangan.
+    // Hanya tanaman musim semi (wortel/selada/stroberi) — sesuai kartu benih.
     state.day = 3;
     state.coins = 86;
     state.tool = 'kaleng';
-    state.selectedSeed = 'tomat';
+    state.selectedSeed = 'stroberi';
     fillBed(state, 0, 'wortel', 1, 1);          // daun muda
-    fillBed(state, 1, 'tomat', 2, 1);           // semak berbunga
+    fillBed(state, 1, 'selada', 2, 1);          // semak berbunga
     fillBed(state, 2, 'stroberi', 3, 1);        // matang, siap panen
-    fillBed(state, 3, 'labu', 0, 0);            // kecambah (ditanam kemarin, kering)
-    fillBed(state, 4, 'jagung', 2, 1);
-    fillBed(state, 5, 'selada', 1, 1, true);    // tanah kompos
+    fillBed(state, 3, 'wortel', 0, 0);          // kecambah (ditanam kemarin, kering)
+    fillBed(state, 4, 'selada', 1, 1, true);    // tanah kompos
+    fillBed(state, 5, 'stroberi', 2, 1);        // semak berbunga
     state.seeds = { wortel: 4, selada: 3, stroberi: 2, tomat: 2, jagung: 1, labu: 1 };
     state.harvest = { wortel: 2, selada: 1 };
     state.compost = 2;
     state.totalHarvested = 5;
+    state.prevPrices = { wortel: 8, selada: 8, stroberi: 16, tomat: 24, jagung: 44, labu: 40 };
     state.mouse = { x: 430, y: 180, inside: true, down: false };
-    state.log = ['Tomat disiram pagi ini — besok mulai berbuah.', 'Stroberi sudah matang, panen dengan keranjang!'];
+    state.hoverBed = 1;
+    state.log = ['Selada disiram pagi ini — besok mulai berbunga.', 'Stroberi sudah matang, panen dengan keranjang!'];
     return state;
   }
   if (shot === 'summer') {
@@ -52,7 +55,9 @@ export function applyShot(state, shot, seed) {
     state.harvest = { tomat: 4, wortel: 3, stroberi: 2 };
     state.compost = 4;
     state.totalHarvested = 14;
+    state.prevPrices = { wortel: 11, selada: 5, stroberi: 17, tomat: 30, jagung: 36, labu: 45 };
     state.mouse = { x: 700, y: 150, inside: true, down: false };
+    state.hoverBed = 2;
     state.log = ['Ulat muncul di stroberi! Usir dengan tangan (4).', 'Jagung menjulang — dua hari lagi matang.'];
     return state;
   }
@@ -72,7 +77,9 @@ export function applyShot(state, shot, seed) {
     state.harvest = { labu: 3, tomat: 5, wortel: 4 };
     state.compost = 3;
     state.totalHarvested = 21;
+    state.prevPrices = { wortel: 8, selada: 7, stroberi: 15, tomat: 26, jagung: 44, labu: 36 };
     state.mouse = { x: 200, y: 380, inside: true, down: false };
+    state.hoverBed = 3;
     state.log = ['Harga labu naik — festival tiga hari lagi!', 'Jual sekarang atau simpan untuk pita biru?'];
     return state;
   }

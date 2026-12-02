@@ -30,9 +30,9 @@ export function layout(state) {
   return {
     beds, tools, seeds, sellButtons,
     panel: { x: px, y: 56, w: pw, h: 412 },
-    sleepBtn: { x: px + 220, y: 424, w: 212, h: 44 },
+    sleepBtn: { x: px + 220, y: 428, w: 212, h: 36 },
     sellAllBtn: { x: px + 8, y: 246, w: 130, h: 26 },
-    buyBedBtn: { x: px + 8, y: 424, w: 204, h: 44 },
+    buyBedBtn: { x: px + 8, y: 428, w: 204, h: 36 },
     compostBtn: { x: px + 146, y: 246, w: 130, h: 26 },
     market: { x: px, y: 282, w: pw, h: 106 },
     harvest: { x: px, y: 210, w: pw, h: 66 },
@@ -77,8 +77,8 @@ function drawTopBar(ctx, state, season, t) {
   ctx.fillRect(0, 0, W, 46);
   ctx.fillStyle = '#ffd76a';
   ctx.beginPath(); ctx.arc(30, 23, 11, 0, Math.PI * 2); ctx.fill();
-  text(ctx, 'HARVEST HAVEN', 48, 24, 19, '#fff', '800');
-  text(ctx, 'Kebun Nenek Sari', 196, 25, 12, '#cfe8b8', '500');
+  text(ctx, 'HARVEST HAVEN', 48, 24, 18, '#fff', '800');
+  text(ctx, 'Kebun Nenek Sari', 212, 25, 11, '#cfe8b8', '500');
   // kalender musim: 4 blok + titik hari
   let cx = 340;
   for (const s of SEASONS) {
@@ -202,11 +202,11 @@ function drawPanel(ctx, state, t) {
     rr(ctx, b.x, b.y, b.w, b.h, 8); ctx.fill();
     ctx.strokeStyle = active ? '#ffd76a' : '#b9c9a8'; ctx.lineWidth = active ? 3 : 1.5;
     rr(ctx, b.x, b.y, b.w, b.h, 8); ctx.stroke();
-    if (tool.id === 'kaleng') drawWateringCan(ctx, b.x + 18, b.y + 20, 0.55, -0.4);
+    if (tool.id === 'kaleng') drawWateringCan(ctx, b.x + 14, b.y + 20, 0.42, -0.4);
     if (tool.id === 'sekop') { ctx.strokeStyle = active ? '#fff' : '#5a4632'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(b.x + 14, b.y + 30); ctx.lineTo(b.x + 24, b.y + 12); ctx.stroke(); ctx.fillStyle = '#8a8f96'; ctx.beginPath(); ctx.ellipse(b.x + 26, b.y + 12, 5, 8, 0.5, 0, Math.PI * 2); ctx.fill(); }
     if (tool.id === 'keranjang') { ctx.fillStyle = '#b07a3e'; ctx.beginPath(); ctx.moveTo(b.x + 10, b.y + 16); ctx.lineTo(b.x + 28, b.y + 16); ctx.lineTo(b.x + 25, b.y + 32); ctx.lineTo(b.x + 13, b.y + 32); ctx.closePath(); ctx.fill(); ctx.strokeStyle = '#8a5a2b'; ctx.beginPath(); ctx.arc(b.x + 19, b.y + 16, 7, Math.PI, 0); ctx.stroke(); }
     if (tool.id === 'tangan') { ctx.fillStyle = active ? '#ffd76a' : '#e8a87c'; ctx.beginPath(); ctx.arc(b.x + 19, b.y + 20, 8, 0, Math.PI * 2); ctx.fill(); }
-    text(ctx, tool.name, b.x + 36, b.y + 21, 12, active ? '#fff' : '#2f5233', '700');
+    text(ctx, tool.name, b.x + 34, b.y + 21, 11, active ? '#fff' : '#2f5233', '700');
   });
   // benih
   text(ctx, 'TOKO BENIH — klik untuk beli', px, 104, 11, '#2f5233', '800');
@@ -222,9 +222,9 @@ function drawPanel(ctx, state, t) {
     ctx.beginPath(); ctx.arc(s.x + 14, s.y + 14, 6, 0, Math.PI * 2); ctx.fill();
     text(ctx, c.name, s.x + 26, s.y + 14, 12, '#2f5233', '700');
     text(ctx, `${c.growDays} hari`, s.x + s.w - 8, s.y + 14, 10, '#7a8a6a', '600', 'right');
-    text(ctx, `x${n}  •  ${c.seed} koin`, s.x + 8, s.y + 33, 11, n > 0 ? '#2f5233' : '#c0392b', '600');
-    const season = seasonOf(state);
-    if (!c.seasons.includes(season.id)) text(ctx, '✕ musim ini', s.x + s.w - 8, s.y + 33, 10, '#c0392b', '700', 'right');
+    const inSeason = c.seasons.includes(seasonOf(state).id);
+    text(ctx, inSeason ? `x${n}  •  ${c.seed} koin` : `x${n}`, s.x + 8, s.y + 33, 11, n > 0 ? '#2f5233' : '#c0392b', '600');
+    if (!inSeason) text(ctx, '✕ musim ini', s.x + s.w - 8, s.y + 33, 10, '#c0392b', '700', 'right');
   });
   // panen
   text(ctx, 'KERANJANG PANEN', px, 206, 11, '#2f5233', '800');
@@ -267,18 +267,14 @@ function drawPanel(ctx, state, t) {
   });
   // bawah: cuaca + tombol
   const season = seasonOf(state);
-  text(ctx, `${season.name} • Hari ke-${dayInSeason(state)} dari ${season.days} • ${season.blurb}`, px, 420, 11, '#5a6a4a', '600');
+  text(ctx, `${season.name} • Hari ke-${dayInSeason(state)} dari ${season.days} • ${season.blurb}`, px, 419, 11, '#5a6a4a', '600');
   ctx.fillStyle = '#2f5233';
   rr(ctx, L.buyBedBtn.x, L.buyBedBtn.y, L.buyBedBtn.w, L.buyBedBtn.h, 9); ctx.fill();
   const nextBed = state.beds.length - 6;
-  text(ctx, nextBed < BED_PRICE.length ? `+ Bedengan (${BED_PRICE[nextBed]} koin)` : 'Kebun penuh', L.buyBedBtn.x + 102, L.buyBedBtn.y + 23, 13, '#fff', '700', 'center');
+  text(ctx, nextBed < BED_PRICE.length ? `+ Bedengan (${BED_PRICE[nextBed]} koin)` : 'Kebun penuh', L.buyBedBtn.x + 102, L.buyBedBtn.y + 19, 12, '#fff', '700', 'center');
   ctx.fillStyle = '#d97b2f';
   rr(ctx, L.sleepBtn.x, L.sleepBtn.y, L.sleepBtn.w, L.sleepBtn.h, 9); ctx.fill();
-  text(ctx, '😴 Tidur — Hari Berikutnya', L.sleepBtn.x + 106, L.sleepBtn.y + 23, 13, '#fff', '800', 'center');
-  // log singkat
-  state.log.slice(0, 2).forEach((m, i) => text(ctx, m, px, 452 + i * 0, 11, '#5a6a4a', '500'));
-  if (state.log[0]) text(ctx, state.log[0], px, 452, 11, '#5a6a4a', '500');
-  if (state.log[1]) text(ctx, state.log[1], px, 466, 11, '#8a9a7a', '500');
+  text(ctx, '😴 Tidur — Hari Berikutnya', L.sleepBtn.x + 106, L.sleepBtn.y + 19, 12, '#fff', '800', 'center');
 }
 
 function drawToast(ctx, state) {

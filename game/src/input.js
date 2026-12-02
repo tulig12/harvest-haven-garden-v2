@@ -117,4 +117,3 @@ function handleClick(state, x, y) {
     return;
   }
 }
-}
